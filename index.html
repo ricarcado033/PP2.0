@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendario de Adviento</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="lights" aria-hidden="true"></div>
+
+<header class="hero">
+  <p class="date" id="today"></p>
+  <h1><span aria-hidden="true">🎅</span> Calendario de Adviento de Carito<span aria-hidden="true">🤶</span></h1>
+  <p class="sub">24 días de magia, sorpresas y momentos especiales</p>
+  <p class="daily" id="dailyMsg" aria-live="polite"></p>
+  <div class="countdown" id="countdown" role="timer" aria-label="Cuenta regresiva hasta Navidad">
+    <div><b id="cdD">0</b><span>días</span></div>
+    <div><b id="cdH">0</b><span>horas</span></div>
+    <div><b id="cdM">0</b><span>minutos</span></div>
+    <div><b id="cdS">0</b><span>segundos</span></div>
+  </div>
+  <p class="xmas" id="xmas" hidden>🎅 Ohhhhh por dios Navidad, feliz navidad mi nubecita, que este dia este lleno de cositas bonitas y especiales 🎁</p>
+</header>
+
+<section class="progress" aria-label="Progreso del calendario">
+  <p id="progressText"></p>
+  <div class="bar" id="bar" role="progressbar" aria-label="Sorpresas descubiertas" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0"><i id="barFill"></i></div>
+  <p class="small" id="progressDetail"></p>
+</section>
+
+<nav class="tools" aria-label="Controles">
+  <button class="btn" id="musicBtn" aria-pressed="false">🎵 Música</button>
+  <label class="vol">🔊 <span class="sr">Volumen de la música</span><input id="volume" type="range" min="0" max="1" step="0.05" value="0.5"></label>
+ 
+</nav>
+
+<main><ol class="calendar" id="calendar"></ol></main>
+
+<footer>
+</footer>
+
+<dialog id="modal" aria-label="Ventana de contenido"><div id="mBody" class="mbody"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="fx" aria-hidden="true"></div>
+<script src="script.js"></script>
+</body>
+</html>
