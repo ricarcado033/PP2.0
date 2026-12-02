@@ -374,24 +374,24 @@ function ac() {
   if (!audioCtx) {
     const C = window.AudioContext || window.webkitAudioContext;
     if (!C) return null;
-    audioCtx = new C(); musicGain = audioCtx.createGain(); musicGain.connect(audioCtx.destination);
+    audioCtx = new C();
+    musicGain = audioCtx.createGain();
+    musicGain.gain.value = state.prefs.volume * 0.5;
+    musicGain.connect(audioCtx.destination);
   }
-  if (audioCtx.state === 'suspended') audioCtx.resume();
+  if (audioCtx.state === 'suspended') {
+    audioCtx.resume().catch(() => {});
+  }
   return audioCtx;
 }
-function tone(freq, t0, dur, vol, type = 'sine', dest) {
-  const c = audioCtx, o = c.createOscillator(), g = c.createGain();
-  o.type = type; o.frequency.value = freq;
-  g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(vol, t0 + .02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-  o.connect(g); g.connect(dest || c.destination); o.start(t0); o.stop(t0 + dur + .05);
+
+function playNextNote() {
+  if (!audioCtx || audioCtx.state !== 'running') return;
+  const f = MELODY[noteIdx++ % MELODY.length];
+  tone(f, audioCtx.currentTime, 1.8, .35, 'sine', musicGain);
+  if (noteIdx % 4 === 1) tone(f / 2, audioCtx.currentTime, 2.4, .2, 'triangle', musicGain);
 }
-function sfx(name) {
-  if (!state.prefs.sfx || !ac()) return;
-  const t = audioCtx.currentTime;
-  const seq = { open: [[660, 0, .3], [880, .1, .4]], discover: [[523, 0, .4], [659, .12, .4], [784, .24, .4], [1047, .36, .6]],
-    locked: [[130, 0, .25, 'sawtooth'], [110, .15, .3, 'sawtooth']], complete: [[523, 0, .5], [659, .15, .5], [784, .3, .5], [1047, .45, .5], [1319, .6, .9]] }[name] || [];
-  seq.forEach(([f, d, l, ty]) => tone(f, t + d, l, name === 'locked' ? .08 : .15, ty));
-}
+
 function startMusic() {
   if (CONFIG.MUSIC_URL) {
     const url = safeUrl(new URL(CONFIG.MUSIC_URL, location.href).href);
@@ -401,27 +401,29 @@ function startMusic() {
     musicEl.play().catch(() => toast('No se pudo reproducir la música. Revisa MUSIC_URL en script.js.'));
     return;
   }
-  if (!ac() || musicTimer) return;
-  musicGain.gain.value = state.prefs.volume * .5;
-  musicTimer = setInterval(() => {
-    const f = MELODY[noteIdx++ % MELODY.length];
-    tone(f, audioCtx.currentTime, 1.8, .35, 'sine', musicGain);
-    if (noteIdx % 4 === 1) tone(f / 2, audioCtx.currentTime, 2.4, .2, 'triangle', musicGain);
-  }, 650);
+  const ctx = ac();
+  if (!ctx || musicTimer) return;
+
+  musicGain.gain.setValueAtTime(state.prefs.volume * 0.5, ctx.currentTime);
+
+  const launch = () => {
+    if (!state.prefs.music || musicTimer) return;
+    playNextNote(); // Suena de inmediato dentro del toque del usuario
+    musicTimer = setInterval(playNextNote, 650);
+  };
+
+  if (ctx.state === 'suspended') {
+    ctx.resume().then(launch).catch(() => {});
+  } else {
+    launch();
+  }
 }
-function stopMusic() { clearInterval(musicTimer); musicTimer = 0; if (musicEl) musicEl.pause(); }
-function toggleMusic() {
-  state.prefs.music = !state.prefs.music;
-  $('musicBtn').setAttribute('aria-pressed', state.prefs.music);
-  state.prefs.music ? startMusic() : stopMusic();
-  savePrefs();
-}
+
 function toggleSounds() {
   state.prefs.sfx = !state.prefs.sfx;
-  $('sfxBtn').setAttribute('aria-pressed', state.prefs.sfx);
+  if ($('sfxBtn')) $('sfxBtn').setAttribute('aria-pressed', state.prefs.sfx);
   savePrefs(); sfx('open');
-}
-function setVolume(v) {
+}function setVolume(v) {
   state.prefs.volume = Math.min(1, Math.max(0, v));
   if (musicGain) musicGain.gain.value = state.prefs.volume * .5;
   if (musicEl) musicEl.volume = state.prefs.volume;
@@ -434,27 +436,28 @@ function setVolume(v) {
 function init() {
   state.prefs = loadPrefs();
   state.progress = loadProgress();
-  renderCalendar(); initSnow(); updateCountdown();   // muestra el último acceso anterior
+  renderCalendar(); initSnow(); updateCountdown();
   state.progress.lastAccess = new Date().toISOString(); saveProgress();
 
   $('calendar').addEventListener('click', e => { const b = e.target.closest('.door'); if (b) openDay(b.dataset.day); });
-  $('musicBtn').addEventListener('click', toggleMusic);
-  $('sfxBtn').addEventListener('click', toggleSounds);
-  $('snowBtn').addEventListener('click', () => toggleSnow());
-  $('historyBtn').addEventListener('click', showHistory);
-  $('resetBtn').addEventListener('click', resetProgress);
-  $('volume').addEventListener('input', e => setVolume(Number(e.target.value)));
+  if ($('musicBtn')) $('musicBtn').addEventListener('click', toggleMusic);
+  if ($('sfxBtn')) $('sfxBtn').addEventListener('click', toggleSounds);
+  if ($('snowBtn')) $('snowBtn').addEventListener('click', () => toggleSnow());
+  if ($('historyBtn')) $('historyBtn').addEventListener('click', showHistory);
+  if ($('resetBtn')) $('resetBtn').addEventListener('click', resetProgress);
+  if ($('volume')) {
+    $('volume').value = state.prefs.volume;
+    $('volume').addEventListener('input', e => setVolume(Number(e.target.value)));
+  }
+
   $('modal').addEventListener('click', e => { if (e.target === $('modal') && !$('modal').dataset.lock) closeModal(); });
   $('modal').addEventListener('close', () => { $('modal').dataset.lock = ''; if (lastFocus && lastFocus.focus) lastFocus.focus(); });
 
-  $('volume').value = state.prefs.volume;
-  $('musicBtn').setAttribute('aria-pressed', state.prefs.music);
-  $('sfxBtn').setAttribute('aria-pressed', state.prefs.sfx);
+  // Al cargar la página, el botón de música inicia apagado para evitar bloqueos en móviles
+  state.prefs.music = false;
+  if ($('musicBtn')) $('musicBtn').setAttribute('aria-pressed', 'false');
+  if ($('sfxBtn')) $('sfxBtn').setAttribute('aria-pressed', state.prefs.sfx);
   toggleSnow(state.prefs.snow);
-  // La música guardada solo arranca tras la primera interacción del usuario.
-  const unlock = () => { if (state.prefs.music) startMusic(); };
-  document.addEventListener('pointerdown', unlock, { once: true });
-  document.addEventListener('keydown', unlock, { once: true });
 
   setInterval(updateCountdown, 1000);
   document.addEventListener('visibilitychange', updateCountdown);
