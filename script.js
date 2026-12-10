@@ -24,7 +24,7 @@ const SURPRISES = [
   { e:'🍪', t:'Galletitas de jengibre', d:'Recetita navideña para que hagamos juntitos', type:'receta', text:'300 g de harina\n100 g de mantequilla\n80 g de azúcar morena\n1 huevo y 2 cdas. de miel\n1 cda. de jengibre y 1 cdita. de canela\nLo mezclamos, lo estiramos y le daremos formita de lo que nostros querramos y horneamos 10 min a 180 °C.' },
   { e:'❓', t:'¿pregunta de matematica?', d:'Pregunta interactiva', type:'pregunta', text:'¿Si tengo 3 rafitas y 2 vics pero upechiño se roba 1 rafita y medio, cuanto te amo🤭?', options:['Infinitos de infinitos te amooo','Demasiado','Mucho'], correct:0 }, 
   { e:'🕯️', t:'Una vela...', d:'Reflexión', type:'reflexion', text:'Una vela no pierde luz al encender otra. Esta es una notita reflexiva por que me parece bonito eso de que una vela no pierde luz al encender otra y incluso en ese momento la luz se vuelve mas fuerte, es como nosotros que siempre nos apoyamos de una o de otra manera, siempre haciendo que brillemos mas y mas. Te amo mi velita que ilumina mis dias y mis noches🤭' },
-  { e:'⭐', t:'Encuentra la estrella', d:'Mini juego', type:'juego', text:'Una estrella se escondió en uno de estos regalos. ¿Cuántos intentos necesitas?' },
+  { e:'⭐', t:'Encuentra al Vic', d:'Mini juego', type:'juego', text:'Una Vic se escondió en uno de estos regalos. jsjsjsjsjs' },
   { e:'🎟️', t:'Cupón de abrazo', d:'Regalo simbólico', type:'cupon', text:'VALE POR: un abrazo largo y una taza de chocolate caliente.\nCanjeable: cuando quieras, sin fecha de caducidad.' },
   { e:'❄️', t:'Copos de papel', d:'Actividad', type:'actividad', text:'Dobla una hoja en seis, recorta formas y despliega tu propio copo de nieve. Cada uno es único, igual que tú.' },
   { e:'🎬', t:'Maratón navideña', d:'Video', type:'video', text:'Hoy toca ver algo navideño con mantita. Aquí tienes una idea para empezar.', url:'https://www.youtube.com/results?search_query=cortometraje+navidad+emotivo', link:'Buscar video' },
@@ -236,8 +236,8 @@ function buildContent(s) {
       const b = button('🎁', '', () => {
         if (b.disabled) return;
         tries++; b.disabled = true;
-        b.textContent = i === star ? '⭐' : '💨';
-        if (i === star) { fb.className = 'ok'; fb.textContent = `¡Encontraste la estrella en ${tries} intento(s)!`; grid.querySelectorAll('button').forEach(x => x.disabled = true); sfx('discover'); }
+        b.textContent = i === star ? '😸' : '💨';
+        if (i === star) { fb.className = 'ok'; fb.textContent = `¡Encontraste al vic ${tries} intento(s)!`; grid.querySelectorAll('button').forEach(x => x.disabled = true); sfx('discover'); }
       });
       b.setAttribute('aria-label', `Regalo ${i + 1}`); grid.append(b);
     }
