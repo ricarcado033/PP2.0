@@ -27,7 +27,7 @@ const SURPRISES = [
   { e:'😶‍🌫️', t:'Encuentra al Vic', d:'Mini juego', type:'juego', text:'Una Vic se escondió en uno de estos regalos. jsjsjsjsjs' },
   { e:'🎟️', t:'Cupón de abrazo', d:'Regalo simbólico ', type:'cupon', text:'VALE POR: un abrazo largo y una taza de chocolate caliente.\nCanjeable: cuando quieras, sin fecha de caducidad.' },
   { e:'❄️', t:'Copos de papel', d:'Actividad para hacer juntitos', type:'actividad', text:'Doblamos una hoja en seis, recortamos formas y tendremos nuestros propios copos de nieve. Cada uno es único, igual que tú. Te Amo' },
-  { e:'🎬', t:'Maratón navideña', d:'Video', type:'video', text:'Hoy toca ver algo navideño con mantita. Aquí tienes una idea para empezar.', url:'https://www.youtube.com/results?search_query=cortometraje+navidad+emotivo', link:'Buscar video' },
+  { e:'🎬', t:'Maratón navideña', d:'Pedicula', type:'Pediculita', text:'Hoy toca ver algo navideño con una mantita. Aquí tengo una idea para empezar espero que te guste mi princesita te amo.', url:'https://www.youtube.com/watch?v=4nXRb-1-n60&list=PLzbvX1Dg7igqkDmeD1ol9yCh2KD98McNe', link:'Buscar Pelicula' },
   { e:'☃️', t:'Adivinanza de invierno', d:'Adivinanza', type:'acertijo', text:'Cae sin hacer ruido, cubre sin ser manta, es blanca y fría, y a los niños encanta.', answer:'La nieve ❄️' },
   { e:'📝', t:'Mensaje personalizado', d:'Edita este texto en SURPRISES', type:'mensaje', text:'Este día es para ti. Cambia este mensaje por unas palabras que solo tú podrías escribir.' },
   { e:'🌺', t:'La flor de Nochebuena', d:'Curiosidad navideña', type:'curiosidad', text:'La flor de Pascua o Nochebuena es originaria de México y se asocia con la Navidad desde hace siglos.' },
