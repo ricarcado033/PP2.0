@@ -28,7 +28,7 @@ const SURPRISES = [
   { e:'🎟️', t:'Cupón de abrazo', d:'Regalo simbólico ', type:'cupon', text:'VALE POR: un abrazo largo y una taza de chocolate caliente.\nCanjeable: cuando quieras, sin fecha de caducidad.' },
   { e:'❄️', t:'Copos de papel', d:'Actividad para hacer juntitos', type:'actividad', text:'Doblamos una hoja en seis, recortamos formas y tendremos nuestros propios copos de nieve. Cada uno es único, igual que tú. Te Amo' },
   { e:'🎬', t:'Maratón navideña', d:'Pedicula', type:'Pediculita', text:'Hoy toca ver algo navideño con una mantita. Aquí tengo una idea para empezar espero que te guste mi princesita te amo.', url:'https://www.youtube.com/watch?v=4nXRb-1-n60&list=PLzbvX1Dg7igqkDmeD1ol9yCh2KD98McNe', link:'Buscar Pelicula' },
-  { e:'☃️', t:'Adivinanza de invierno', d:'Adivinanza', type:'acertijo', text:'Cae sin hacer ruido, cubre sin ser manta, es blanca y fría, y a los niños encanta.', answer:'La nieve ❄️' },
+  { e:'☃️', t:'Adivinanza', d:'Adivinanza', type:'acertijo', text:'Es un niño muy tierno, solo tu lo podrias querer tal y como es, aunque lo apodaban basura el vale mucho, Quien es?🤭.', answer:'Un frankywin 🐶' },
   { e:'📝', t:'Mensaje personalizado', d:'Edita este texto en SURPRISES', type:'mensaje', text:'Este día es para ti. Cambia este mensaje por unas palabras que solo tú podrías escribir.' },
   { e:'🌺', t:'La flor de Nochebuena', d:'Curiosidad navideña', type:'curiosidad', text:'La flor de Pascua o Nochebuena es originaria de México y se asocia con la Navidad desde hace siglos.' },
   { e:'📞', t:'Reto: una llamada', d:'Reto diario', type:'reto', text:'Llama a alguien con quien hace tiempo no hablas. Un "¿cómo estás?" sincero vale más que cualquier regalo.' },
